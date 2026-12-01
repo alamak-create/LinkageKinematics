@@ -42,12 +42,15 @@ namespace LinkageKinematics
         /// </summary>
         public static (Vec3 Axis, double Angle) ToAxisAngle(Mat3 R)
         {
-            double cos = AngleUtil.Clamp((R.Trace - 1.0) * 0.5, -1.0, 1.0);
-            double angle = Math.Acos(cos);
+            // sinθ = |vee(R)|, cosθ = (tr-1)/2 を atan2 に渡す（acos より小角で高精度）
+            Vec3 wv = Mat3.Unskew(R);
+            double sin = wv.Norm;
+            double cos = (R.Trace - 1.0) * 0.5;
+            double angle = Math.Atan2(sin, cos);
 
-            if (angle < 1e-10) return (Vec3.UnitX, 0.0);
+            if (sin < 1e-300 && cos > 0) return (Vec3.UnitX, 0.0);
 
-            if (Math.PI - angle < 1e-6)
+            if (Math.PI - angle < 1e-4)
             {
                 // θ ≈ π: R ≈ 2kkᵀ - I より対角成分から軸を求める
                 double xx = (R.M00 + 1) * 0.5, yy = (R.M11 + 1) * 0.5, zz = (R.M22 + 1) * 0.5;
@@ -68,13 +71,11 @@ namespace LinkageKinematics
                     k = new Vec3((R.M02 + R.M20) / (4 * z), (R.M12 + R.M21) / (4 * z), z);
                 }
                 // π から僅かにずれている場合の向きを非対称部分で補正
-                Vec3 w = Mat3.Unskew(R);
-                if (Vec3.Dot(w, k) < 0) k = -k;
+                if (Vec3.Dot(wv, k) < 0) k = -k;
                 return (k.Normalized(), angle);
             }
 
-            Vec3 axis = Mat3.Unskew(R) / Math.Sin(angle);
-            return (axis.Normalized(), angle);
+            return (wv / sin, angle);
         }
 
         /// <summary>回転ベクトル（軸 × 角度）から回転行列を作る。</summary>
