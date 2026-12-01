@@ -2,6 +2,8 @@
 
 3D リンク機構（シリアルアーム・4 節リンク）の座標変換・運動学ライブラリ（C#, netstandard2.0）。
 
+実装している数式は [docs/formulas.md](docs/formulas.md) にまとめてある。
+
 ## 規約
 
 - 角度はすべて **ラジアン**（度との変換は `AngleUtil.Rad()` / `AngleUtil.Deg()`）。
