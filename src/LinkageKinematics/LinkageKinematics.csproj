@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- netstandard2.0: .NET Framework 4.6.1+ / .NET Core / .NET 5+ / Unity から利用可能 -->
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>LinkageKinematics</RootNamespace>
+    <AssemblyName>LinkageKinematics</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Version>0.1.0</Version>
+    <Description>3D リンク機構（シリアルアーム・4節リンク）の座標変換・運動学ライブラリ</Description>
+  </PropertyGroup>
+
+</Project>
